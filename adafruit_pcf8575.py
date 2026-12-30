@@ -163,7 +163,8 @@ class DigitalInOut:
         """
 
         self.direction = digitalio.Direction.INPUT
-        self.pull = pull
+        if pull is not None:
+            self.pull = pull
 
     @property
     def value(self) -> bool:
